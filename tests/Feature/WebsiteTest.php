@@ -427,8 +427,9 @@ class WebsiteTest extends TestCase
         auth()->logout(); // halaman login untuk tamu (yang sudah login diarahkan ke panel)
         $login = $this->get('/login')->assertOk();
         $this->assertStringContainsString("script-src 'self'", $login->headers->get('Content-Security-Policy'));
+        $login->assertHeader('X-Frame-Options', 'SAMEORIGIN');
 
-        $this->get('/')->assertOk()->assertHeader('Permissions-Policy');
+        $this->get('/')->assertOk()->assertHeader('Permissions-Policy')->assertHeader('X-Content-Type-Options', 'nosniff');
     }
 
     public function test_email_berkutip_tidak_bisa_menyuntik_js_di_dialog_hapus(): void

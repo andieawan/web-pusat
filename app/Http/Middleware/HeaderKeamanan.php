@@ -19,6 +19,8 @@ class HeaderKeamanan
 
         $respons->headers->set('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=()');
         $respons->headers->set('Cross-Origin-Opener-Policy', 'same-origin');
+        $respons->headers->set('X-Content-Type-Options', 'nosniff');
+        $respons->headers->set('Referrer-Policy', 'strict-origin-when-cross-origin');
 
         if ($request->secure()) {
             $respons->headers->set('Strict-Transport-Security', 'max-age=31536000');
@@ -32,6 +34,7 @@ class HeaderKeamanan
             $respons->headers->set('Content-Security-Policy',
                 "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; "
                 . "font-src 'self'; form-action 'self'{$asalPusat}; frame-ancestors 'self'; base-uri 'self'; object-src 'none'");
+            $respons->headers->set('X-Frame-Options', 'SAMEORIGIN');
             $respons->headers->set('Cache-Control', 'no-store, private');
         }
 
